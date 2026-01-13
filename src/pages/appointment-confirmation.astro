@@ -1,0 +1,15 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import AppointmentConfirmationContent from '@/components/appointment-confirmation/AppointmentConfirmationContent.tsx'
+---
+
+<BaseLayout title="Appointment Confirmation - MediBook">
+  <CommonHeader client:load role="patient" userName="Emily Johnson" />
+  <main className="flex-1 container mx-auto px-4 py-8">
+    <AppointmentConfirmationContent client:load />
+  </main>
+  <CommonFooter client:idle variant="minimal" />
+</BaseLayout>

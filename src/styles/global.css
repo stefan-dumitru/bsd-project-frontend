@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme - Medical Blue & Mint Green */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    
+    --primary: 210 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 160 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 210 20% 95%;
+    --muted-foreground: 215 15% 45%;
+    
+    --accent: 180 65% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 210 80% 55%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom shadows for medical UI */
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
+    
+    /* Chart colors for admin analytics */
+    --chart-1: 210 80% 55%;
+    --chart-2: 160 60% 50%;
+    --chart-3: 180 65% 55%;
+    --chart-4: 200 70% 60%;
+    --chart-5: 140 55% 55%;
+    
+    /* Sidebar (not used but defined for completeness) */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 15%;
+    --sidebar-primary: 210 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 95%;
+    --sidebar-accent-foreground: 215 25% 15%;
+    --sidebar-border: 210 20% 88%;
+    --sidebar-ring: 210 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  /* Medical-specific utility classes */
+  .medical-card {
+    @apply bg-card rounded-lg shadow-card border border-border p-6;
+  }
+  
+  .appointment-slot {
+    @apply px-4 py-3 rounded-md border border-border hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer;
+  }
+  
+  .appointment-slot-booked {
+    @apply bg-muted text-muted-foreground cursor-not-allowed;
+  }
+  
+  .appointment-slot-selected {
+    @apply bg-primary text-primary-foreground border-primary;
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .status-badge-confirmed {
+    @apply bg-secondary/10 text-secondary border border-secondary/20;
+  }
+  
+  .status-badge-pending {
+    @apply bg-accent/10 text-accent border border-accent/20;
+  }
+  
+  .status-badge-cancelled {
+    @apply bg-destructive/10 text-destructive border border-destructive/20;
+  }
+  
+  .status-badge-completed {
+    @apply bg-muted text-muted-foreground border border-border;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Focus visible utilities for accessibility */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+}

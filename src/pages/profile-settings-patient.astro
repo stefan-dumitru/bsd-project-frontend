@@ -1,0 +1,15 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import ProfileSettingsPatient from '@/components/profile-settings-patient/ProfileSettingsPatient.tsx'
+---
+
+<BaseLayout title="Profile Settings - MediBook">
+  <CommonHeader client:load role="patient" userName="Emily Johnson" />
+  <main className="flex-1">
+    <ProfileSettingsPatient client:load />
+  </main>
+  <CommonFooter client:load variant="minimal" />
+</BaseLayout>

@@ -1,0 +1,14 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import RoleBasedLayout from '@/components/common/RoleBasedLayout'
+import ProfileSettingsForm from '@/components/profile-settings-doctor/ProfileSettingsForm'
+---
+
+<BaseLayout title="Doctor Profile Settings - MediBook">
+  <RoleBasedLayout client:load role="doctor" userName="Dr. Sarah Chen" notificationCount={2}>
+    <div class="container mx-auto px-4 py-8">
+      <ProfileSettingsForm client:load />
+    </div>
+  </RoleBasedLayout>
+</BaseLayout>

@@ -1,0 +1,16 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import DoctorAppointmentDetailView from '@/components/doctor-appointment-detail/DoctorAppointmentDetailView.tsx'
+import { mockCurrentUserDoctor } from '@/data/doctor'
+---
+
+<BaseLayout title="Appointment Details - MediBook">
+  <CommonHeader client:load role="doctor" userName={`${mockCurrentUserDoctor.firstName} ${mockCurrentUserDoctor.lastName}`} notificationCount={2} />
+  <main className="flex-1">
+    <DoctorAppointmentDetailView client:idle />
+  </main>
+  <CommonFooter client:load variant="minimal" />
+</BaseLayout>

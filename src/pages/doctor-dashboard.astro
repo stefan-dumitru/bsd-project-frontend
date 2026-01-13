@@ -1,0 +1,15 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import DoctorDashboardContent from '@/components/doctor-dashboard/DoctorDashboardContent.tsx'
+---
+
+<BaseLayout title="Doctor Dashboard - MediBook">
+  <CommonHeader client:load role="doctor" userName="Dr. Sarah Chen" notificationCount={2} />
+  <main class="flex-1">
+    <DoctorDashboardContent client:load />
+  </main>
+  <CommonFooter client:idle variant="minimal" />
+</BaseLayout>

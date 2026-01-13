@@ -1,0 +1,16 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import AppSidebarLayout from '@/components/common/AppSidebarLayout.tsx'
+import ManageServicesPage from '@/components/manage-services/ManageServicesPage.tsx'
+---
+
+<BaseLayout title="Manage Services - MediBook">
+  <CommonHeader client:load role="admin" userName="Admin User" notificationCount={2} />
+  <AppSidebarLayout client:load headerHeight="64px">
+    <main class="flex-1">
+      <ManageServicesPage client:idle />
+    </main>
+  </AppSidebarLayout>
+</BaseLayout>

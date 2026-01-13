@@ -1,0 +1,15 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import NotificationSettingsPage from '@/components/notifications-settings/NotificationSettingsPage.tsx'
+---
+
+<BaseLayout title="Notification Settings - MediBook">
+  <CommonHeader client:load role="patient" userName="Emily Johnson" notificationCount={2} />
+  <main className="flex-1">
+    <NotificationSettingsPage client:load />
+  </main>
+  <CommonFooter client:idle variant="minimal" />
+</BaseLayout>

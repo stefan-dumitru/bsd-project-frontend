@@ -1,0 +1,32 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import LoginForm from '@/components/login-page/LoginForm'
+---
+
+<BaseLayout title="Login - MediBook">
+  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-primary/5 px-4 py-12">
+    <div class="w-full max-w-md">
+      <!-- Logo Section -->
+      <div class="text-center mb-8">
+        <div class="flex items-center justify-center space-x-3 mb-6">
+          <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-primary">
+            <svg class="w-7 h-7 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <h1 class="text-3xl font-bold text-foreground">MediBook</h1>
+        </div>
+        <p class="text-muted-foreground text-sm">Medical Appointment Scheduling System</p>
+      </div>
+
+      <!-- Login Form -->
+      <LoginForm client:load />
+
+      <!-- Footer Text -->
+      <p class="text-center text-xs text-muted-foreground mt-8">
+        Protected by industry-standard security. Your data is encrypted and secure.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

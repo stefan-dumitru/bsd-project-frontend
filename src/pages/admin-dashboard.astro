@@ -1,0 +1,23 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import AdminDashboard from '@/components/admin-dashboard/AdminDashboard.tsx'
+import { mockCurrentUserAdmin } from '@/data/user'
+---
+
+<BaseLayout title="Admin Dashboard - MediBook">
+  <div class="flex flex-col min-h-screen">
+    <CommonHeader 
+      client:load 
+      role="admin" 
+      userName={mockCurrentUserAdmin.firstName}
+      notificationCount={3}
+    />
+    <main class="flex-1">
+      <AdminDashboard client:idle />
+    </main>
+    <CommonFooter client:load variant="minimal" />
+  </div>
+</BaseLayout>

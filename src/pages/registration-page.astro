@@ -1,0 +1,38 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import RegistrationForm from '@/components/registration-page/RegistrationForm'
+---
+
+<BaseLayout title="Register - MediBook">
+  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-primary/5 px-4 py-12">
+    <div class="w-full max-w-md">
+      {/* Header */}
+      <div class="text-center mb-8">
+        <div class="flex items-center justify-center space-x-2 mb-4">
+          <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-primary">
+            <svg class="w-7 h-7 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <span class="text-2xl font-bold text-foreground">MediBook</span>
+        </div>
+        <h1 class="text-3xl font-bold text-foreground mb-2">Create Account</h1>
+        <p class="text-muted-foreground">Join MediBook to manage your medical appointments</p>
+      </div>
+
+      {/* Registration Form */}
+      <RegistrationForm client:load />
+
+      {/* Footer Links */}
+      <div class="mt-6 text-center">
+        <p class="text-sm text-muted-foreground">
+          Already have an account?{' '}
+          <a href="./login-page.html" class="font-semibold text-primary hover:text-primary/80 transition-colors">
+            Log In
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

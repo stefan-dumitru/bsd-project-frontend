@@ -1,0 +1,16 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import AppSidebarLayout from '@/components/common/AppSidebarLayout.tsx'
+import ConfigureWorkingHoursPage from '@/components/configure-working-hours/ConfigureWorkingHoursPage.tsx'
+---
+
+<BaseLayout title="Configure Working Hours - MediBook">
+  <CommonHeader client:load role="admin" userName="Admin User" />
+  <AppSidebarLayout client:load headerHeight="64px">
+    <main class="flex-1">
+      <ConfigureWorkingHoursPage client:idle />
+    </main>
+  </AppSidebarLayout>
+</BaseLayout>

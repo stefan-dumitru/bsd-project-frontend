@@ -1,0 +1,21 @@
+
+---
+// Root page redirect to patient dashboard
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediBook - Medical Appointment Scheduling</title>
+  </head>
+  <body>
+    <script is:inline>
+      window.location.href = './patient-dashboard.html';
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=./patient-dashboard.html" />
+    </noscript>
+  </body>
+</html>

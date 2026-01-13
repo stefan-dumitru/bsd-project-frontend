@@ -1,0 +1,15 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import SelectTimeSlotPage from '@/components/select-time-slot/SelectTimeSlotPage.tsx'
+---
+
+<BaseLayout title="Select Time Slot - MediBook">
+  <CommonHeader client:load role="patient" userName="Emily Johnson" />
+  <main className="flex-1">
+    <SelectTimeSlotPage client:load />
+  </main>
+  <CommonFooter client:idle variant="minimal" />
+</BaseLayout>

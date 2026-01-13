@@ -1,0 +1,15 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import SelectServicePage from '@/components/select-service/SelectServicePage.tsx'
+---
+
+<BaseLayout title="Select Service - MediBook">
+  <CommonHeader client:load role="patient" userName="Patient" />
+  <main class="flex-1">
+    <SelectServicePage client:load />
+  </main>
+  <CommonFooter client:idle variant="minimal" />
+</BaseLayout>

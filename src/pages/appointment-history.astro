@@ -1,0 +1,18 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import CommonHeader from '@/components/common/CommonHeader.tsx'
+import CommonFooter from '@/components/common/CommonFooter.tsx'
+import AppointmentHistoryPage from '@/components/appointment-history/AppointmentHistoryPage.tsx'
+import { mockCurrentUserPatient } from '@/data/user'
+---
+
+<BaseLayout title="Appointment History - MediBook">
+  <div class="flex flex-col min-h-screen">
+    <CommonHeader client:load role="patient" userName={mockCurrentUserPatient.firstName} notificationCount={0} />
+    <main class="flex-1">
+      <AppointmentHistoryPage client:idle />
+    </main>
+    <CommonFooter client:load variant="minimal" />
+  </div>
+</BaseLayout>

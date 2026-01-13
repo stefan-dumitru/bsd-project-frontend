@@ -1,0 +1,12 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import RoleBasedLayout from '@/components/common/RoleBasedLayout'
+import AdminProfileForm from '@/components/profile-settings-admin/AdminProfileForm'
+---
+
+<BaseLayout title="Admin Profile Settings - MediBook">
+  <RoleBasedLayout client:load role="admin" userName="Mark Davis" notificationCount={2}>
+    <AdminProfileForm client:load />
+  </RoleBasedLayout>
+</BaseLayout>
